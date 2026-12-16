@@ -2,3 +2,7 @@ node_modules/
 dist/
 .vercel/
 *.log
+
+# Archive de référence du site institutionnel : ne jamais la publier
+reference/
+*.zip

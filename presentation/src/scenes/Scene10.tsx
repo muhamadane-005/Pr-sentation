@@ -3,7 +3,7 @@ import { gsap, useGsap } from '../hooks/gsap'
 import { Dust, Img, Medallion } from '../components/ui'
 import { CONTACT, SITE_URL } from '../data/content'
 
-/** SCÈNE 10 — THE FINAL VISION */
+/** SCÈNE 12 — VISION FINALE */
 export default function Scene10() {
   const ref = useRef<HTMLElement>(null)
 

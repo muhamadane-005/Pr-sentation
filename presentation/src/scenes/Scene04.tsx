@@ -10,7 +10,7 @@ const ORBIT = POLES.map((_, i) => {
   return { x: 50 + 40 * Math.cos(a), y: 50 + 40 * Math.sin(a) }
 })
 // Point de départ éparpillé de chaque pôle (px) : l'école « dispersée » avant la convergence
-const SCATTER: [number, number][] = [[-460, -260], [420, -300], [560, 40], [-520, 140], [330, 330], [-330, 360], [60, -420]]
+const SCATTER: [number, number][] = [[-460, -260], [420, -300], [560, 40], [-520, 140], [330, 330], [-330, 360], [60, -420], [-80, 430]]
 
 /** SCÈNE 04 — NOTRE RÉPONSE : les pôles convergent vers le portail LYNAQE */
 export default function Scene04() {
@@ -58,7 +58,7 @@ export default function Scene04() {
 
           {cinematic && <div data-detail aria-live="polite" className="mt-8 min-h-[11.5rem] rounded-2xl border border-line bg-navy-950/60 p-6 backdrop-blur">
             {shown === null ? (
-              <p className="text-slate-300">Le portail <strong className="text-sand">LYNAQE</strong> réunit sept pôles autour d’un même point d’entrée. Survolez un pôle pour découvrir les rubriques réelles qui s’y rattachent.</p>
+              <p className="text-slate-300">Le portail <strong className="text-sand">LYNAQE</strong> réunit huit pôles autour d’un même point d’entrée. Survolez un pôle pour découvrir les rubriques réelles qui s’y rattachent.</p>
             ) : (
               <div key={shown} className="step-in">
                 <h3 className="font-display text-2xl text-sand">{POLES[shown].label}</h3>

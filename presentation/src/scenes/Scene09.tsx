@@ -5,7 +5,7 @@ import { ACTEURS, PERSPECTIVES } from '../data/content'
 
 const OFFSETS = [60, 140, 20, 100] // décalages verticaux de départ (px) : les groupes se rejoignent en défilant
 
-/** SCÈNE 09 — UNE NOUVELLE DIMENSION POUR LA COMMUNAUTÉ (bénéfices attendus, sans statistiques) */
+/** SCÈNE 11 — COMMUNAUTÉ ET PERSPECTIVES (bénéfices attendus, sans statistiques ; perspectives non disponibles) */
 export default function Scene09() {
   const ref = useRef<HTMLElement>(null)
 
@@ -35,7 +35,7 @@ export default function Scene09() {
     <section ref={ref} aria-labelledby="t-communaute" className="relative overflow-hidden bg-gradient-to-b from-navy-900 via-navy-800 to-navy-900 px-6 py-24 sm:px-10 lg:py-32">
       <div aria-hidden className="pointer-events-none absolute left-1/2 top-0 h-[30rem] w-[50rem] -translate-x-1/2 rounded-full bg-royal/15 blur-3xl" />
       <div className="relative mx-auto max-w-7xl">
-        <Eyebrow n="09">Une nouvelle dimension</Eyebrow>
+        <Eyebrow n="11">Communauté et perspectives</Eyebrow>
         <h2 id="t-communaute" data-reveal className="mt-6 max-w-4xl font-display text-[clamp(2.1rem,5vw,4.4rem)] font-bold leading-[1.06]">
           Construire une école <span className="copper-text">connectée, engagée et visible</span>.
         </h2>

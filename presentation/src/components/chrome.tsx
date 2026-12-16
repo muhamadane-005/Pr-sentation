@@ -83,7 +83,7 @@ export function SceneNav({ current }: { current: number }) {
         </ul>
       </nav>
       <div className="fixed bottom-4 right-4 z-[95] rounded-full border border-line bg-navy-950/85 px-3 py-1.5 font-num text-xs tracking-[.2em] text-sky-200 backdrop-blur lg:hidden" aria-hidden>
-        <span className="text-copper">{SCENES[current].n}</span> / 10
+        <span className="text-copper">{SCENES[current].n}</span> / {SCENES.length}
       </div>
     </>
   )

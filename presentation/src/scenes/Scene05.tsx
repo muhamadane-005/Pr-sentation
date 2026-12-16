@@ -4,7 +4,14 @@ import { Eyebrow, Img } from '../components/ui'
 import { RUBRIQUES, type Rubrique } from '../data/content'
 
 const PUBLIC = RUBRIQUES.filter((r) => r.kind === 'public')
+const ASCA = RUBRIQUES.filter((r) => r.kind === 'asca')
 const ELEVE = RUBRIQUES.filter((r) => r.kind === 'eleve')
+const TOTAL = String(RUBRIQUES.length).padStart(2, '0')
+const BADGE: Record<Rubrique['kind'], [string, string]> = {
+  public: ['Public', 'bg-navy-950/70 text-sky-200'],
+  asca: ['Menu « Espace » · public et privé', 'bg-gold text-navy-950'],
+  eleve: ['Réservé aux élèves connectés', 'bg-copper text-white'],
+}
 
 function Panel({ r, i, cinematic }: { r: Rubrique; i: number; cinematic: boolean }) {
   const num = String(i + 1).padStart(2, '0')
@@ -21,8 +28,8 @@ function Panel({ r, i, cinematic }: { r: Rubrique; i: number; cinematic: boolean
           <Img name={r.img} alt={r.alt} className="h-full w-full object-cover" sizes="(min-width:1024px) 50vw, 100vw" />
         </div>
         <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-navy-950/70 via-transparent to-transparent" />
-        <span className={`absolute left-4 top-4 rounded-full px-3 py-1 font-num text-[11px] font-semibold uppercase tracking-[.2em] backdrop-blur ${r.kind === 'public' ? 'bg-navy-950/70 text-sky-200' : 'bg-copper text-white'}`}>
-          {r.kind === 'public' ? 'Public' : 'Réservé aux élèves connectés'}
+        <span className={`absolute left-4 top-4 rounded-full px-3 py-1 font-num text-[11px] font-semibold uppercase tracking-[.2em] backdrop-blur ${BADGE[r.kind][1]}`}>
+          {BADGE[r.kind][0]}
         </span>
       </div>
 
@@ -85,25 +92,27 @@ export default function Scene05() {
 
   const intro = (
     <div className={cinematic ? 'flex w-[min(44vw,560px)] shrink-0 flex-col justify-center pr-6' : 'mb-12'}>
-      <Eyebrow n="05">L’univers du site</Eyebrow>
+      <Eyebrow n="05">L’écosystème du site</Eyebrow>
       <h2 id="t-univers" className="mt-6 font-display text-[clamp(2.1rem,4.4vw,4rem)] font-bold leading-[1.08]">
         Un établissement.<br />Plusieurs univers.<br /><span className="copper-text">Une seule plateforme.</span>
       </h2>
-      <p className="mt-6 max-w-md text-slate-300">Dix rubriques réelles du site : sept ouvertes à tous, trois réservées aux élèves connectés.</p>
+      <p className="mt-6 max-w-md text-slate-300">Douze rubriques réelles du site : six dans le menu public, l’ASCA dans le menu « Espace », et cinq réservées aux élèves connectés.</p>
       {cinematic && <div className="mt-8 font-num text-xs uppercase tracking-[.3em] text-sky-200/70">Faire défiler → </div>}
     </div>
   )
 
-  const divider = (
+  const divider = (icon: string, title: string, text: string) => (
     <div
       data-ph-divider
       className={cinematic ? 'flex h-[70vh] w-[min(34vw,420px)] shrink-0 flex-col items-center justify-center rounded-[1.75rem] border border-dashed border-copper/60 bg-copper/5 p-8 text-center' : 'my-12 rounded-3xl border border-dashed border-copper/60 bg-copper/5 p-8 text-center'}
     >
-      <div aria-hidden className="mb-4 grid h-14 w-14 place-items-center rounded-full border border-copper text-2xl">🔒</div>
-      <h3 className="font-display text-2xl text-sand">Espace réservé aux élèves</h3>
-      <p className="mt-2 text-sm text-slate-300">Ces trois rubriques demandent une connexion avec un compte élève actif.</p>
+      <div aria-hidden className="mx-auto mb-4 grid h-14 w-14 place-items-center rounded-full border border-copper text-2xl">{icon}</div>
+      <h3 className="font-display text-2xl text-sand">{title}</h3>
+      <p className="mt-2 text-sm text-slate-300">{text}</p>
     </div>
   )
+  const divAsca = divider('🧭', 'Le menu « Espace »', 'Administration, Élève, Professeur… et l’ASCA, dont la partie publique s’ouvre sans connexion.')
+  const divEleve = divider('🔒', 'Espace réservé aux élèves', 'Ces cinq rubriques demandent une connexion avec un compte élève actif.')
 
   return (
     <section ref={ref} aria-labelledby="t-univers" className="relative overflow-hidden bg-gradient-to-b from-navy-900 via-navy-800 to-navy-900">
@@ -114,12 +123,14 @@ export default function Scene05() {
           <div ref={trackRef} className="flex h-full items-center gap-[5vw] pl-[8vw] pr-[10vw]">
             {intro}
             {PUBLIC.map((r, i) => <Panel key={r.id} r={r} i={i} cinematic />)}
-            {divider}
-            {ELEVE.map((r, i) => <Panel key={r.id} r={r} i={PUBLIC.length + i} cinematic />)}
+            {divAsca}
+            {ASCA.map((r, i) => <Panel key={r.id} r={r} i={PUBLIC.length + i} cinematic />)}
+            {divEleve}
+            {ELEVE.map((r, i) => <Panel key={r.id} r={r} i={PUBLIC.length + ASCA.length + i} cinematic />)}
           </div>
           {/* Ruban de progression + compteur */}
           <div className="absolute inset-x-[8vw] bottom-16 flex items-center gap-5">
-            <span className="font-num text-sm tracking-[.2em] text-sky-200"><span className="text-copper">{String(current + 1).padStart(2, '0')}</span> / 10</span>
+            <span className="font-num text-sm tracking-[.2em] text-sky-200"><span className="text-copper">{String(current + 1).padStart(2, '0')}</span> / {TOTAL}</span>
             <div className="h-px flex-1 bg-white/15"><div ref={barRef} className="h-[3px] origin-left -translate-y-px bg-gradient-to-r from-copper to-sand" style={{ transform: 'scaleX(0)' }} /></div>
           </div>
         </div>
@@ -127,8 +138,10 @@ export default function Scene05() {
         <div className="relative mx-auto max-w-6xl px-6 py-24 sm:px-10">
           {intro}
           <div className="grid gap-14">{PUBLIC.map((r, i) => <div key={r.id} data-reveal><Panel r={r} i={i} cinematic={false} /></div>)}</div>
-          {divider}
-          <div className="grid gap-14">{ELEVE.map((r, i) => <div key={r.id} data-reveal><Panel r={r} i={PUBLIC.length + i} cinematic={false} /></div>)}</div>
+          {divAsca}
+          <div className="grid gap-14">{ASCA.map((r, i) => <div key={r.id} data-reveal><Panel r={r} i={PUBLIC.length + i} cinematic={false} /></div>)}</div>
+          {divEleve}
+          <div className="grid gap-14">{ELEVE.map((r, i) => <div key={r.id} data-reveal><Panel r={r} i={PUBLIC.length + ASCA.length + i} cinematic={false} /></div>)}</div>
         </div>
       )}
     </section>
